@@ -129,14 +129,14 @@ app/
 
 | TypeScript 类型 | Kotlin 类型 | 后端位置 |
 |----------------|------------|---------|
-| `MessageRole` | `MessageRole` | `ai/src/main/java/me/rerere/ai/core/MessageRole.kt` |
-| `TokenUsage` | `Usage` | `ai/src/main/java/me/rerere/ai/core/Usage.kt` |
-| `UIMessagePart` | `UIMessagePart` | `ai/src/main/java/me/rerere/ai/ui/Message.kt` |
-| `UIMessage` | `UIMessage` | `ai/src/main/java/me/rerere/ai/ui/Message.kt` |
-| `MessageNode` | `MessageNode` | `app/src/main/java/me/rerere/rikkahub/data/model/Conversation.kt` |
-| `Conversation` | `Conversation` | `app/src/main/java/me/rerere/rikkahub/data/model/Conversation.kt` |
-| `ConversationDto` | `ConversationDto` | `app/src/main/java/me/rerere/rikkahub/web/dto/WebDto.kt` |
-| `Settings` | `Settings` | `app/src/main/java/me/rerere/rikkahub/data/datastore/Settings.kt` |
+| `MessageRole` | `MessageRole` | `ai/src/main/java/com/ric/claw/lib/ai/core/MessageRole.kt` |
+| `TokenUsage` | `Usage` | `ai/src/main/java/com/ric/claw/lib/ai/core/Usage.kt` |
+| `UIMessagePart` | `UIMessagePart` | `ai/src/main/java/com/ric/claw/lib/ai/ui/Message.kt` |
+| `UIMessage` | `UIMessage` | `ai/src/main/java/com/ric/claw/lib/ai/ui/Message.kt` |
+| `MessageNode` | `MessageNode` | `app/src/main/java/com/ric/claw/data/model/Conversation.kt` |
+| `Conversation` | `Conversation` | `app/src/main/java/com/ric/claw/data/model/Conversation.kt` |
+| `ConversationDto` | `ConversationDto` | `app/src/main/java/com/ric/claw/web/dto/WebDto.kt` |
+| `Settings` | `Settings` | `app/src/main/java/com/ric/claw/data/datastore/Settings.kt` |
 
 **类型更新时需同步修改前后端！**
 

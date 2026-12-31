@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "me.rerere.ui"
+    namespace = "com.ric.claw.lib.ui"
 }
 
 tasks.withType<KotlinCompile>().configureEach {

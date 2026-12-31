@@ -1,0 +1,51 @@
+name: Build RicClaw arm64
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: jetbrains
+          java-version: '21'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web-ui/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web-ui
+      - name: Font
+        env:
+          FONT_PASS: ${{ secrets.FONT_PASS }}
+        run: |
+          mkdir -p app/src/main/res/font
+          gpg --batch --quiet --passphrase "$FONT_PASS" -o app/src/main/res/font/app_font.ttf -d secrets/app_font.ttf.gpg
+      - name: Signing
+        env:
+          KEY_BASE64: ${{ secrets.KEY_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          test -n "$KEY_BASE64" && test -n "$KEY_PASSWORD" || { echo "::error::Secret KEY_BASE64 / KEY_PASSWORD belum diisi"; exit 1; }
+          echo "$KEY_BASE64" | base64 -d > app/app.key
+          printf 'storeFile=app.key\nstorePassword=%s\nkeyAlias=sandi6\nkeyPassword=%s\n' "$KEY_PASSWORD" "$KEY_PASSWORD" > local.properties
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleGithubRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ricclaw-arm64
+          path: app/build/outputs/apk/github/release/*.apk
+          if-no-files-found: error

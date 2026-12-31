@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "me.rerere.material3"
+    namespace = "com.ric.claw.lib.material3"
     sourceSets {
         named("main") {
             kotlin.srcDir("material-color-utilities/kotlin")

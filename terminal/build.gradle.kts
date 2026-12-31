@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "me.rerere.terminal"
+    namespace = "com.ric.claw.lib.terminal"
 
     externalNativeBuild {
         cmake {

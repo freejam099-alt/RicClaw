@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "me.rerere.search"
+    namespace = "com.ric.claw.lib.search"
 
     defaultConfig {
         minSdk = 23
