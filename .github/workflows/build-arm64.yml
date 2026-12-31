@@ -48,7 +48,7 @@ jobs:
       - name: Ringkasan error
         if: failure()
         run: |
-          msg=$(grep -E -A6 '^e: |error:|What went wrong|FAILED|Caused by' build.log | head -c 12000)
+          msg=$( { grep -E '^e: ' build.log | head -n 60; grep -E -A12 'What went wrong' build.log | head -n 80; grep -E 'ERROR:|> Task .*FAILED|^> A failure' build.log | head -n 30; } | head -c 14000 )
           msg=${msg//'%'/'%25'}; msg=${msg//$'\n'/'%0A'}
           echo "::error::${msg}"
       - uses: actions/upload-artifact@v4
