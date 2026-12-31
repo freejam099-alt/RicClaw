@@ -43,7 +43,14 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew assembleGithubRelease --stacktrace
+          set -o pipefail
+          ./gradlew assembleGithubRelease --stacktrace --continue 2>&1 | tee build.log
+      - name: Ringkasan error
+        if: failure()
+        run: |
+          msg=$(grep -E -A6 '^e: |error:|What went wrong|FAILED|Caused by' build.log | head -c 12000)
+          msg=${msg//'%'/'%25'}; msg=${msg//$'\n'/'%0A'}
+          echo "::error::${msg}"
       - uses: actions/upload-artifact@v4
         with:
           name: ricclaw-arm64
