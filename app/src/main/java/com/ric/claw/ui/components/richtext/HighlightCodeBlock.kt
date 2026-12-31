@@ -49,9 +49,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import com.ric.claw.lib.bettertext.highlight.HighlightTextColorPalette
-import com.ric.claw.lib.bettertext.highlight.rememberHighlightedCode
-import com.ric.claw.lib.bettertext.text.BetterText
+import me.rerere.bettertext.highlight.HighlightTextColorPalette
+import me.rerere.bettertext.highlight.rememberHighlightedCode
+import me.rerere.bettertext.text.BetterText
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowUp01

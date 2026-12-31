@@ -1,7 +1,7 @@
 package com.ric.claw.ui.theme
 
 import androidx.compose.ui.graphics.Color
-import com.ric.claw.lib.bettertext.highlight.HighlightTextColorPalette
+import me.rerere.bettertext.highlight.HighlightTextColorPalette
 
 // Atom One Dark Theme Colors
 val AtomOneDarkPalette = HighlightTextColorPalette(

@@ -1,8 +1,8 @@
 package com.ric.claw.utils
 
-import com.ric.claw.lib.bettertext.markdown.MarkdownBlock
-import com.ric.claw.lib.bettertext.markdown.MarkdownInline
-import com.ric.claw.lib.bettertext.markdown.parseMarkdown
+import me.rerere.bettertext.markdown.MarkdownBlock
+import me.rerere.bettertext.markdown.MarkdownInline
+import me.rerere.bettertext.markdown.parseMarkdown
 
 /**
  * 移除字符串中的 Markdown 格式，得到用于朗读的纯文本

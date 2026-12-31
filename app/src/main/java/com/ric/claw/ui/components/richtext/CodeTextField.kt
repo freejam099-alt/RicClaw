@@ -17,10 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import kotlinx.coroutines.flow.drop
-import com.ric.claw.lib.bettertext.highlight.CodeHighlighter
-import com.ric.claw.lib.bettertext.highlight.LocalCodeHighlighter
-import com.ric.claw.lib.bettertext.highlight.MAX_HIGHLIGHTED_LENGTH
-import com.ric.claw.lib.bettertext.highlight.buildHighlightText
+import me.rerere.bettertext.highlight.CodeHighlighter
+import me.rerere.bettertext.highlight.LocalCodeHighlighter
+import me.rerere.bettertext.highlight.MAX_HIGHLIGHTED_LENGTH
+import me.rerere.bettertext.highlight.buildHighlightText
 import com.ric.claw.ui.theme.AtomOneDarkPalette
 import com.ric.claw.ui.theme.AtomOneLightPalette
 import com.ric.claw.ui.theme.JetbrainsMono

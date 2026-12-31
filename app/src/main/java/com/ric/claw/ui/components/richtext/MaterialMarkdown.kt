@@ -41,18 +41,18 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import com.ric.claw.lib.bettertext.markdown.MarkdownBlock
-import com.ric.claw.lib.bettertext.markdown.MarkdownComponents
-import com.ric.claw.lib.bettertext.markdown.MarkdownInline
-import com.ric.claw.lib.bettertext.markdown.MarkdownInlineContent
-import com.ric.claw.lib.bettertext.markdown.MarkdownTheme
-import com.ric.claw.lib.bettertext.markdown.TableCell
+import me.rerere.bettertext.markdown.MarkdownBlock
+import me.rerere.bettertext.markdown.MarkdownComponents
+import me.rerere.bettertext.markdown.MarkdownInline
+import me.rerere.bettertext.markdown.MarkdownInlineContent
+import me.rerere.bettertext.markdown.MarkdownTheme
+import me.rerere.bettertext.markdown.TableCell
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowRight01
 import me.rerere.hugeicons.stroke.Image02
 import com.ric.claw.lib.ui.table.DataTable
 import kotlin.math.max
-import com.ric.claw.lib.bettertext.markdown.Markdown as BetterMarkdown
+import me.rerere.bettertext.markdown.Markdown as BetterMarkdown
 
 /**
  * 用 Material 3 主题渲染 Markdown，解析和排版交给 BetterText 的 Markdown 模块。

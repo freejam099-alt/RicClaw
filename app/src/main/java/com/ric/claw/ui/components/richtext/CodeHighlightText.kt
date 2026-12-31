@@ -10,9 +10,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.ric.claw.lib.bettertext.highlight.CODE_FONT_FEATURES
-import com.ric.claw.lib.bettertext.highlight.HighlightTextColorPalette
-import com.ric.claw.lib.bettertext.highlight.rememberHighlightedCode
+import me.rerere.bettertext.highlight.CODE_FONT_FEATURES
+import me.rerere.bettertext.highlight.HighlightTextColorPalette
+import me.rerere.bettertext.highlight.rememberHighlightedCode
 
 /** 用 Material 的 [Text] 显示高亮后的代码，用在不需要和正文一起选择的地方（如工具调用的预览） */
 @Composable

@@ -3,7 +3,7 @@ package com.ric.claw.ui.components.richtext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.ric.claw.lib.bettertext.text.BetterSelectionContainer
+import me.rerere.bettertext.text.BetterSelectionContainer
 
 private val LocalInSelectionContainer = staticCompositionLocalOf { false }
 

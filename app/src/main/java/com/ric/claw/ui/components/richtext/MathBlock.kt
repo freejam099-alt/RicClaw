@@ -12,10 +12,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.takeOrElse
-import com.ric.claw.lib.bettertext.latex.LatexBlock
-import com.ric.claw.lib.bettertext.text.BetterText
-import com.ric.claw.lib.bettertext.text.ComposableInline
-import com.ric.claw.lib.bettertext.text.appendInline
+import me.rerere.bettertext.latex.LatexBlock
+import me.rerere.bettertext.text.BetterText
+import me.rerere.bettertext.text.ComposableInline
+import me.rerere.bettertext.text.appendInline
 
 private const val FORMULA_ID = "formula"
 
