@@ -1,43 +1,51 @@
 package com.ric.claw.ui.components.ui
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.ric.claw.Screen
+import com.ric.claw.lib.ui.icon.ClayIcon
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.BubbleChat
 import me.rerere.hugeicons.stroke.Database02
 import me.rerere.hugeicons.stroke.McpServer
 import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.SlidersHorizontal
-import com.ric.claw.Screen
-import com.ric.claw.lib.ui.icon.ClayIcon
 
 private class NavTab(val label: String, val icon: ImageVector, val screen: Screen?)
 
@@ -64,40 +72,61 @@ fun FloatingNavBar(current: Any?, onSelect: (Screen?) -> Unit, modifier: Modifie
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shadowElevation = 8.dp,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().height(60.dp).padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            tabs.forEach { tab ->
-                val selected = if (tab.screen == null) current is Screen.Chat else current == tab.screen
-                val pill by animateColorAsState(
-                    if (selected) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
-                    label = "pill",
-                )
-                val scale by animateFloatAsState(
-                    if (selected) 1.12f else 1f,
-                    spring(dampingRatio = Spring.DampingRatioMediumBouncy),
-                    label = "icon",
-                )
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .clip(CircleShape)
-                        .selectable(selected = selected, role = Role.Tab) { onSelect(tab.screen) },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Surface(color = pill, shape = CircleShape) {
-                        ClayIcon(tab.icon, null, Modifier.padding(horizontal = 12.dp, vertical = 2.dp).size(24.dp).scale(scale))
-                    }
-                    Text(
-                        text = tab.label,
-                        fontSize = 11.sp,
-                        lineHeight = 14.sp,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                        maxLines = 1,
+        BoxWithConstraints(Modifier.fillMaxWidth().height(64.dp).padding(5.dp)) {
+            val itemWidth = maxWidth / tabs.size
+            val itemPx = with(LocalDensity.current) { itemWidth.toPx() }
+            val selectedIndex = tabs.indexOfFirst {
+                if (it.screen == null) current is Screen.Chat else current == it.screen
+            }.coerceAtLeast(0)
+            var dragX by remember { mutableStateOf<Float?>(null) }
+            val hovered = dragX?.let { (it / itemPx).toInt().coerceIn(0, tabs.lastIndex) } ?: selectedIndex
+            val pillX by animateDpAsState(
+                itemWidth * hovered,
+                spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow),
+                label = "pill",
+            )
+            val select by rememberUpdatedState(onSelect)
+            val selectedNow by rememberUpdatedState(selectedIndex)
+
+            Box(
+                Modifier
+                    .offset(x = pillX)
+                    .width(itemWidth)
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape)
+            )
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    // geser jari di navbar: pill mengikuti, halaman pindah saat dilepas
+                    .pointerInput(itemPx) {
+                        detectHorizontalDragGestures(
+                            onDragStart = { dragX = it.x },
+                            onDragCancel = { dragX = null },
+                            onDragEnd = {
+                                val index = dragX?.let { (it / itemPx).toInt().coerceIn(0, tabs.lastIndex) }
+                                dragX = null
+                                if (index != null && index != selectedNow) select(tabs[index].screen)
+                            },
+                        ) { change, _ -> dragX = change.position.x }
+                    },
+            ) {
+                tabs.forEachIndexed { index, tab ->
+                    val scale by animateFloatAsState(
+                        if (index == hovered) 1.12f else 1f,
+                        spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                        label = "icon",
                     )
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clip(CircleShape)
+                            .selectable(selected = index == selectedIndex, role = Role.Tab) { onSelect(tab.screen) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        ClayIcon(tab.icon, tab.label, Modifier.size(34.dp).scale(scale))
+                    }
                 }
             }
         }

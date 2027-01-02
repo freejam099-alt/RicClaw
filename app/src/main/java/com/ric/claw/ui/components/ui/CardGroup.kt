@@ -1,5 +1,6 @@
 package com.ric.claw.ui.components.ui
 
+import androidx.compose.ui.unit.sp
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.LocalIndication
@@ -189,14 +190,13 @@ fun CardGroupIcon(
     )
     Box(
         modifier = modifier
-            .size(40.dp)
-            .background(animatedContainerColor, CircleShape),
+            .size(40.dp),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(36.dp),
             tint = animatedContentColor,
         )
     }
@@ -292,7 +292,11 @@ private fun CardGroupListItem(
     )
 
     ListItem(
-        headlineContent = item.headlineContent ?: {},
+        headlineContent = {
+            ProvideTextStyle(MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp)) {
+                item.headlineContent?.invoke()
+            }
+        },
         modifier = item.modifier
             .fillMaxWidth()
             .clip(

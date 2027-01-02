@@ -1,5 +1,6 @@
 package com.ric.claw.ui.pages.chat
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -913,21 +914,23 @@ private fun ChatStarters(onPick: (String) -> Unit) {
     )
     Column(
         modifier = Modifier.padding(start = 16.dp, bottom = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         starters.forEach { (icon, label, prompt) ->
             Surface(
                 onClick = { onPick(prompt) },
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shadowElevation = 6.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Row(
-                    modifier = Modifier.height(42.dp).padding(horizontal = 16.dp),
+                    modifier = Modifier.height(48.dp).padding(horizontal = 18.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    ClayIcon(icon, null, Modifier.size(20.dp))
-                    Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    ClayIcon(icon, null, Modifier.size(28.dp))
+                    Text(label, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                 }
             }
         }
